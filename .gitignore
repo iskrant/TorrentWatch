@@ -1,0 +1,18 @@
+# Сборки, инструменты и локальные артефакты
+dist/
+_tools/
+_test/
+_migtest/
+src/bin/
+src/obj/
+*.user
+*.log
+.vs/
+.idea/
+*.swp
+
+# Локальные секреты и конфиги (никогда не коммитить)
+config.json
+secrets*.yml
+secrets*.yaml
+*.secret

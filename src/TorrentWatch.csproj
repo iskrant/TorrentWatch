@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>TorrentWatch</RootNamespace>
+    <AssemblyName>TorrentWatch</AssemblyName>
+    <Version>1.2.0</Version>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <NoWarn>$(NoWarn);CA1416;SYSLIB1054</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.WinUI.Notifications" Version="7.1.2" />
+    <PackageReference Include="Microsoft.Diagnostics.Tracing.TraceEvent" Version="4.0.2" GeneratePathProperty="true" />
+  </ItemGroup>
+
+  <!--
+    TraceEvent ищет KernelTraceControl.dll в подкаталоге amd64 относительно рабочего каталога.
+    В single-file публикации нативная библиотека не попадает рядом с exe, поэтому ETW падал с
+    "The specified module could not be found". Кладём её рядом (260 КБ) и в Main выставляем
+    рабочий каталог = каталогу exe.
+  -->
+  <Target Name="CopyKernelTraceControlToPublish" AfterTargets="Publish">
+    <Copy SourceFiles="$(PkgMicrosoft_Diagnostics_Tracing_TraceEvent)\build\native\amd64\KernelTraceControl.dll"
+          DestinationFolder="$(PublishDir)amd64"
+          SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>
